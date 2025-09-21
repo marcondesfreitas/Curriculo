@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currículo - Marcondes Sousa De Freitas</title>
+    <style>
+        :root {
+            --bg-main: #1f1f1f;
+            --bg-sidebar: #111;
+            --text: #fff;
+            --text-light: #aaa;
+            --highlight: #00c0ff;
+        }
+
+        body.light {
+            --bg-main: #f9f9f9;
+            --bg-sidebar: #eaeaea;
+            --text: #222;
+            --text-light: #555;
+            --highlight: #1a73e8;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", sans-serif;
+            background: var(--bg-main);
+            color: var(--text);
+            display: flex;
+            min-height: 100vh;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: var(--bg-sidebar);
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .sidebar img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+            object-fit: cover;
+            border: 3px solid var(--highlight);
+        }
+
+        .sidebar h1 {
+            font-size: 1.3rem;
+            margin: 0.5rem 0 0;
+            text-align: center;
+        }
+
+        .sidebar p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .sidebar section {
+            width: 100%;
+            margin-top: 2rem;
+        }
+
+        .sidebar h2 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            border-bottom: 1px solid #444;
+            padding-bottom: 0.3rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--highlight);
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+            font-size: 0.9rem;
+        }
+
+        .sidebar ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .main {
+            flex: 1;
+            background: var(--bg-main);
+            padding: 2rem;
+            transition: background 0.3s;
+        }
+
+        .main h2 {
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: var(--highlight);
+            text-transform: uppercase;
+        }
+
+        .job,
+        .course {
+            margin-bottom: 1rem;
+        }
+
+        .job h3,
+        .course h3 {
+            margin: 0;
+            font-size: 1rem;
+            color: var(--text);
+        }
+
+        .job span,
+        .course span {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .progress {
+            background: #333;
+            border-radius: 5px;
+            overflow: hidden;
+            height: 8px;
+            margin: 0.3rem 0 1rem;
+        }
+
+        .progress div {
+            height: 100%;
+            background: var(--highlight);
+            width: 0;
+        }
+
+        .progress div.animate {
+            animation: load 2s forwards;
+        }
+
+        @keyframes load {
+            from {
+                width: 0;
+            }
+
+            to {
+                width: var(--w);
+            }
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: 2px solid var(--highlight);
+            border-radius: 20px;
+            padding: 0.3rem 0.8rem;
+            cursor: pointer;
+            color: var(--highlight);
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .main {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <aside class="sidebar">
+        <img src="./foto.jpg" alt="Foto de perfil">
+        <h1>Marcondes Sousa De Freitas</h1>
+        <p>19 anos - Fullstack Developer</p>
+
+        <section>
+            <h2>Contato</h2>
+            <ul>
+                <li>📞 (88) 99814-9553</li>
+                <li>📧 marcondesdeev@gmail.com</li>
+                <li>🌍 Juazeiro do Norte - CE</li>
+                <li>💻 <a href="https://github.com/marcondesfreitas" target="_blank"
+                        style="color: var(--highlight); text-decoration: none;">GitHub</a></li>
+                <li>🔗 <a href="https://www.linkedin.com/in/marcondes-sousa-477929276/" target="_blank"
+                        style="color: var(--highlight); text-decoration: none;">LinkedIn</a></li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Formação</h2>
+            <ul>
+                <li><strong>Técnico em Informática</strong><br>EEEP Paulo Barbosa Leite (2023)</li>
+                <li><strong>Bacharelado em Sistemas de Informação</strong><br>Uninassau (Previsão 2027)</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Idiomas</h2>
+            <ul>
+                <li>Português</li>
+                <li>Inglês</li>
+                <li>Espanhol</li>
+            </ul>
+        </section>
+    </aside>
+
+    <main class="main">
+        <button class="theme-toggle" onclick="toggleTheme()">🌙/☀️</button>
+
+        <h2>Sobre</h2>
+        <p>Sou desenvolvedor fullstack com experiência em React, Angular, Go e Django. Tenho vivência em desenvolvimento
+            de aplicações web, APIs, integração de bancos de dados e gestão de equipes em projetos colaborativos.</p>
+
+        <h2>Experiência</h2>
+       
+        <div class="job">
+            <h3>Infor House | Técnico em Informática e Programador</h3>
+            <span>06/2023 – 12/2023</span>
+            <p>Manutenção de computadores, redes e desenvolvimento em Python e React.</p>
+        </div>
+        <div class="job">
+            <h3>DOE MAIS | Programador e Gerente de Equipe</h3>
+            <span>09/2023 – 12/2023</span>
+            <p>Coordenação de equipe, banco de dados e integração React + Django.</p>
+        </div>
+        <div class="job">
+            <h3>GEENTE - UECE | Programador Fullstack</h3>
+            <span>06/2023 – 10/2023</span>
+            <p>Criação de website e integração de funcionalidades frontend e backend.</p>
+        </div>
+
+        <h2>Habilidades Profissionais</h2>
+        <p>React</p>
+        <div class="progress">
+            <div class="animate" style="--w: 90%;"></div>
+        </div>
+        <p>Django</p>
+        <div class="progress">
+            <div class="animate" style="--w: 85%;"></div>
+        </div>
+        <p>Go (Golang)</p>
+        <div class="progress">
+            <div class="animate" style="--w: 70%;"></div>
+        </div>
+        <p>Angular</p>
+        <div class="progress">
+            <div class="animate" style="--w: 75%;"></div>
+        </div>
+        <p>SQL/NoSQL</p>
+        <div class="progress">
+            <div class="animate" style="--w: 80%;"></div>
+        </div>
+
+        <h2>Cursos e Aprimoramentos</h2>
+        <div class="course">
+            <h3>Curso Python 3 (141h) - Udemy</h3>
+            <span>PySide6, Django, Selenium, TDD, POO, Design Patterns, algoritmos.</span>
+        </div>
+        <div class="course">
+            <h3>Curso Angular (60h) - Udemy</h3>
+            <span>Componentes, rotas, APIs REST, formulários, testes unitários.</span>
+        </div>
+        <div class="course">
+            <h3>Curso React (30.5h) - Udemy</h3>
+            <span>Hooks, Context API, Firebase, MERN stack, Redux.</span>
+        </div>
+        <div class="course">
+            <h3>Curso Flutter (60h) - Udemy</h3>
+            <span>Desenvolvimento mobile com Dart (iOS/Android).</span>
+        </div>
+        <div class="course">
+            <h3>Curso Técnico em Informática (20h) - AWS Academy</h3>
+            <span>Hardware, sistemas operacionais, redes e protocolos.</span>
+        </div>
+        <div class="course">
+            <h3>Curso de Suporte Técnico em TI (100h) - Studio Santana</h3>
+            <span>Hardware, redes, servidores Windows/Linux.</span>
+        </div>
+    </main>
+
+    <script>
+        function toggleTheme() {
+            document.body.classList.toggle("light");
+        }
+        window.onload = () => {
+            document.querySelectorAll('.progress div').forEach(bar => {
+                bar.classList.add('animate');
+            });
+        };
+    </script>
+</body>
+
+</html>
